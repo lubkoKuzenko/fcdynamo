@@ -1,9 +1,10 @@
 import { getPayloadClient } from '@/lib/payload'
+import { getSiteUrl } from '@/lib/site-url'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export async function GET() {
-  const site = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const site = getSiteUrl()
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'posts',

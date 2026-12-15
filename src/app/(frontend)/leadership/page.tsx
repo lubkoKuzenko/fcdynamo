@@ -4,6 +4,7 @@ import { PersonCard } from '@/components/people/person-card'
 import { EmptyState, PageHeader } from '@/components/site/page-header'
 import { getPayloadClient } from '@/lib/payload'
 import type { Media } from '@/payload-types'
+import { getSiteUrl } from '@/lib/site-url'
 
 export const metadata: Metadata = {
   title: 'Керівництво',
@@ -21,7 +22,7 @@ export default async function LeadershipPage() {
     depth: 1,
   })
 
-  const site = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const site = getSiteUrl()
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SportsOrganization',
@@ -31,15 +32,24 @@ export default async function LeadershipPage() {
       '@type': 'Person',
       name: p.fullName,
       jobTitle: p.leadership?.position,
-      image: (p.photo as Media | null)?.url ? new URL((p.photo as Media).url!, site).toString() : undefined,
+      image: (p.photo as Media | null)?.url
+        ? new URL((p.photo as Media).url!, site).toString()
+        : undefined,
       sameAs: p.socials?.map((s) => s.url),
     })),
   }
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHeader title="Керівництво" eyebrow="Клуб" description="Люди, які ведуть ДЮФА «Динамо» Львів." />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PageHeader
+        title="Керівництво"
+        eyebrow="Клуб"
+        description="Люди, які ведуть ДЮФА «Динамо» Львів."
+      />
       {people.length === 0 ? (
         <EmptyState>Інформацію про керівництво буде додано найближчим часом.</EmptyState>
       ) : (

@@ -11,6 +11,7 @@ import { Eyebrow } from '@/components/site/kit'
 import { formatDate, readingMinutes } from '@/lib/format'
 import { getPayloadClient } from '@/lib/payload'
 import type { Media } from '@/payload-types'
+import { getSiteUrl } from '@/lib/site-url'
 
 type Params = Promise<{ slug: string }>
 
@@ -69,7 +70,7 @@ export default async function PostPage({ params }: { params: Params }) {
     limit: 3,
     depth: 1,
   })
-  const siteUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const siteUrl = getSiteUrl()
   const url = `${siteUrl}/news/${post.slug}`
   const cover = post.cover as Media
 
@@ -88,21 +89,32 @@ export default async function PostPage({ params }: { params: Params }) {
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Шапка новини: розмите фото як «атмосфера» з повільним наближенням, далі саме фото в рамці */}
       <header className="relative isolate overflow-hidden pt-32 pb-36 md:pt-40 md:pb-52">
         {cover ? (
-          <div className="absolute inset-0 -z-20 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden>
+          <div
+            className="absolute inset-0 -z-20 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+            aria-hidden
+          >
             <div className="animate-kenburns absolute inset-0 blur-2xl saturate-[1.6]">
               <MediaImage media={cover} size="thumbnail" sizes="400px" priority />
             </div>
           </div>
         ) : null}
-        <div className="from-background via-background/55 to-background/25 dark:via-background/70 dark:to-background/45 absolute inset-0 -z-10 bg-gradient-to-t" aria-hidden />
+        <div
+          className="from-background via-background/55 to-background/25 dark:via-background/70 dark:to-background/45 absolute inset-0 -z-10 bg-gradient-to-t"
+          aria-hidden
+        />
         <div className="container-site relative">
           <div className="label-mono text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
             {post.category ? (
-              <span className="bg-primary text-primary-foreground rounded-full px-3 py-1">{CATEGORY_LABELS[post.category]}</span>
+              <span className="bg-primary text-primary-foreground rounded-full px-3 py-1">
+                {CATEGORY_LABELS[post.category]}
+              </span>
             ) : null}
             <span>
               <span className="opacity-60">Дата: </span>
@@ -113,7 +125,9 @@ export default async function PostPage({ params }: { params: Params }) {
               {readingMinutes(post.content, post.excerpt)} хв
             </span>
           </div>
-          <h1 className="mt-5 max-w-5xl text-3xl leading-[1.1] font-bold tracking-[-0.02em] md:text-5xl">{post.title}</h1>
+          <h1 className="mt-5 max-w-5xl text-3xl leading-[1.1] font-bold tracking-[-0.02em] md:text-5xl">
+            {post.title}
+          </h1>
         </div>
       </header>
 
@@ -128,7 +142,9 @@ export default async function PostPage({ params }: { params: Params }) {
           <p className="text-xl leading-relaxed md:text-2xl">{post.excerpt}</p>
           <div className="my-10 h-px bg-border" />
           <RichText data={post.content} />
-          {post.author ? <p className="label-mono text-muted-foreground mt-12 text-sm">{post.author}</p> : null}
+          {post.author ? (
+            <p className="label-mono text-muted-foreground mt-12 text-sm">{post.author}</p>
+          ) : null}
           <div className="my-10 h-px bg-border" />
           <ShareButtons url={url} title={post.title} />
         </div>

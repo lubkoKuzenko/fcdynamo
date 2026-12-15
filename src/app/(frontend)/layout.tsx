@@ -8,6 +8,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { themeInitScript } from '@/components/site/theme-toggle'
 
 import './globals.css'
+import { getSiteUrl } from '@/lib/site-url'
 
 const play = Play({
   subsets: ['latin', 'cyrillic'],
@@ -17,11 +18,21 @@ const play = Play({
 })
 
 // Заголовки-«плакати» і моно-мітки (див. globals.css: display, label-mono)
-const unbounded = Unbounded({ subsets: ['latin', 'cyrillic'], weight: ['500', '700'], variable: '--font-unbounded', display: 'swap' })
-const geistMono = Geist_Mono({ subsets: ['latin', 'cyrillic'], weight: ['400', '500'], variable: '--font-geist-mono', display: 'swap' })
+const unbounded = Unbounded({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['500', '700'],
+  variable: '--font-unbounded',
+  display: 'swap',
+})
+const geistMono = Geist_Mono({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: 'ФК «Динамо» Львів — дитячо-юнацька футбольна академія',
     template: '%s — ФК «Динамо» Львів',
@@ -33,7 +44,12 @@ export const metadata: Metadata = {
 
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uk" className={`${play.variable} ${unbounded.variable} ${geistMono.variable}`} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="uk"
+      className={`${play.variable} ${unbounded.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
       <head>
         {/* Тема до першого малювання (без «блимання»); beforeInteractive Next вставляє в <head> сам */}
         <Script id="theme-init" strategy="beforeInteractive">
