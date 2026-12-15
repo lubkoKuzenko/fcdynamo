@@ -1,0 +1,79 @@
+/*
+ * Тема — Класичний динамівський
+ * Насичений синій логотипу як головний колір, білий фон, темний індиго нового логотипу для футера, блакитний акцент старого сайту.
+ *
+ * Використання (Next.js + Tailwind 4 + shadcn/ui):
+ *   у src/app/(frontend)/globals.css замінити блоки :root і .dark на вміст цього файлу
+ *   (або @import "../../../brand/theme.css") і підключити brand/theme-inline.css.
+ * Селектори [data-theme] потрібні лише для brand/preview.html.
+ */
+
+:root,
+[data-theme="classic"] {
+  --radius: 0.75rem;
+  --background: #FFFFFF;
+  --foreground: #0A1A3F;
+  --card: #FFFFFF;
+  --card-foreground: #0A1A3F;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A1A3F;
+  --primary: #0648E1;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF4FF;
+  --secondary-foreground: #0539B4;
+  --muted: #F3F6FB;
+  --muted-foreground: #53627D;
+  --accent: #DFF2FC;
+  --accent-foreground: #0A2A6B;
+  --destructive: #D92D20;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCE3EF;
+  --input: #C9D4E6;
+  --ring: #0648E1;
+  --brand-header: #0648E1;
+  --brand-header-foreground: #FFFFFF;
+  --brand-footer: #1A1A4B;
+  --brand-footer-foreground: #FFFFFF;
+  --brand-highlight: #00C8FF;
+  --brand-highlight-foreground: #061A40;
+  --chart-1: #0648E1;
+  --chart-2: #00C8FF;
+  --chart-3: #0A2A6B;
+  --chart-4: #5584F5;
+  --chart-5: #8FD1F2;
+}
+
+.dark,
+[data-theme="classic"][data-mode="dark"] {
+  --radius: 0.75rem;
+  --background: #061A40;
+  --foreground: #F4F7FF;
+  --card: #0A2456;
+  --card-foreground: #F4F7FF;
+  --popover: #0A2456;
+  --popover-foreground: #F4F7FF;
+  --primary: #8AAEFB;
+  --primary-foreground: #061A40;
+  --secondary: #123171;
+  --secondary-foreground: #DCE7FE;
+  --muted: #0E2A5E;
+  --muted-foreground: #A9B8D6;
+  --accent: #123171;
+  --accent-foreground: #8FD1F2;
+  --destructive: #D92D20;
+  --destructive-foreground: #FFFFFF;
+  --border: #1C3B7A;
+  --input: #24468C;
+  --ring: #5584F5;
+  --brand-header: #0539B4;
+  --brand-header-foreground: #FFFFFF;
+  --brand-footer: #10102F;
+  --brand-footer-foreground: #DCE7FE;
+  --brand-highlight: #00C8FF;
+  --brand-highlight-foreground: #061A40;
+  --chart-1: #5584F5;
+  --chart-2: #00C8FF;
+  --chart-3: #B9CEFD;
+  --chart-4: #2A63EE;
+  --chart-5: #8FD1F2;
+}

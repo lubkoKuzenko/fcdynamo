@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Тема бренду — єдине джерело правди в brand/ (див. brand/README.md) */
+@import "../../../brand/theme.css";
+@import "../../../brand/theme-inline.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Дизайн-підхід (фіча «Головна»): світла тема за замовчуванням (перемикач у шапці),
+ * заголовки-«плакати», моноширинні мітки ВЕЛИКИМИ, кнопки-«пігулки», майже прямі кути карток.
+ * Кольори — тільки з теми бренду «Класичний динамівський».
+ */
+@theme inline {
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-card: 3px;
+  /* Фірмовий синій логотипу й темний індиго — однакові в обох темах (для блоків над фото) */
+  --color-dynamo: #0648E1;
+  --color-dynamo-ink: #061A40;
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  /* Плавна прокрутка до якорів (#about, #news); Next вимикає її під час переходів між сторінками
+     завдяки data-scroll-behavior="smooth" на <html>. Відступ — під плаваючу шапку. */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Заголовок-«плакат»: Unbounded, ВЕЛИКИМИ, щільний трекінг */
+@utility display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+/* Мітка: моно, ВЕЛИКИМИ */
+@utility label-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+@utility section-y {
+  padding-block: 5rem;
+  @media (width >= 64rem) {
+    padding-block: 9rem;
+  }
+}
+
+/* Ледь помітне «зерно» поверх темних секцій */
+@utility texture {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.15) translate(0, 0);
+  }
+  to {
+    transform: scale(1.35) translate(-2%, -3%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-marquee {
+    animation: none;
+  }
+}

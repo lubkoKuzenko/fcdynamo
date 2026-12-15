@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ФК «Динамо» Львів — варіанти кольорових тем</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Play",system-ui,sans-serif;background:#e9edf3;color:#111}
+.top{padding:24px 32px;background:#fff;border-bottom:1px solid #dde}.top h1{margin:0 0 4px;font-size:26px}
+.theme{padding:24px 32px}.theme h2.t{margin:0 0 4px;font-size:22px}.theme p.idea{margin:0 0 16px;color:#444;max-width:900px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:1100px){.pair{grid-template-columns:1fr}}
+.panel{background:var(--background);color:var(--foreground);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);position:relative}
+.mode{position:absolute;right:10px;top:10px;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--muted);color:var(--muted-foreground)}
+.hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--brand-header);color:var(--brand-header-foreground)}
+.logo{width:40px;height:40px;border-radius:8px;object-fit:cover}.hdr nav{display:flex;gap:14px;margin-left:auto;margin-right:60px;font-size:14px}
+.hero{padding:20px 16px;border-bottom:1px solid var(--border)}.hero h2{margin:10px 0 6px;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:calc(var(--radius) - 2px);border:1px solid transparent;cursor:pointer}
+.primary{background:var(--primary);color:var(--primary-foreground)}.secondary{background:var(--secondary);color:var(--secondary-foreground)}
+.outline{background:transparent;border-color:var(--input);color:var(--foreground)}.ghost{background:transparent;color:var(--foreground)}
+.ghost:hover{background:var(--accent);color:var(--accent-foreground)}.destructive{background:var(--destructive);color:var(--destructive-foreground)}
+.btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px}.hl{background:var(--brand-highlight);color:var(--brand-highlight-foreground)}
+.sec{background:var(--secondary);color:var(--secondary-foreground)}.muted-fg{color:var(--muted-foreground);margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.card{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card img{width:100%;height:120px;object-fit:cover;display:block}.cb{padding:12px}.card h3{font-size:16px;margin:8px 0 4px}
+.link{color:var(--primary);font-size:14px}table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+td{padding:6px 4px;border-bottom:1px solid var(--border)}.score{font-weight:700;color:var(--primary);text-align:center}
+tr.acc td{background:var(--accent);color:var(--accent-foreground)}tr.acc .score{color:var(--accent-foreground)}
+label{font-size:13px;display:block;margin-bottom:4px}input{width:100%;font:inherit;font-size:14px;padding:7px 10px;border-radius:calc(var(--radius) - 2px);border:1px solid var(--input);background:var(--background);color:var(--foreground)}
+.ftr{padding:12px 16px;background:var(--brand-footer);color:var(--brand-footer-foreground);font-size:13px}.hl-text{color:var(--brand-highlight)}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 16px;background:var(--background)}
+.sw{font-size:11px;display:flex;flex-direction:column;gap:2px}.sw span{height:28px;border-radius:6px;border:1px solid var(--border)}
+.sw code{color:var(--muted-foreground)}
+</style></head><body>
+<section class="theme"><div class="pair">
+<div class="panel" data-theme="classic" data-mode="light">
+  <div class="mode">Світла</div>
+  <header class="hdr">
+    <img src="logo.jpg" alt="" class="logo">
+    <strong>«ДИНАМО» ЛЬВІВ</strong>
+    <nav><a>Новини</a><a>Тренери</a><a>Динамостарс</a><a>Динамофан</a></nav>
+  </header>
+  <section class="hero">
+    <span class="badge hl">Christmas Cup · 1 місце</span>
+    <h2>Дебютний тріумф: «Динамо Янева» 2018 – переможець «Christmas Cup»</h2>
+    <p class="muted-fg">Футбол від 4 до 17 років · ліцензовані тренери · всеукраїнські та міжнародні турніри</p>
+    <div class="row">
+      <button class="btn primary">Записатися на тренування</button>
+      <button class="btn secondary">Розклад</button>
+      <button class="btn outline">Детальніше</button>
+      <button class="btn ghost">Ghost</button>
+      <button class="btn destructive">Видалити</button>
+    </div>
+  </section>
+  <div class="grid">
+    <article class="card">
+      <img src="../content/home/images/karpa2026.jpg" alt="">
+      <div class="cb">
+        <span class="badge sec">Новини</span>
+        <h3>«Динамо Левандівка» 2018 – срібний призер «Christmas Cup»</h3>
+        <p class="muted-fg">15 грудня 2026 · 115 переглядів</p>
+        <a class="link">Читати далі →</a>
+      </div>
+    </article>
+    <div class="card cb">
+      <h3>Результати матчів</h3>
+      <table>
+        <tr><td>«Динамо» U-17</td><td class="score">3:1</td><td>«Карпати»</td></tr>
+        <tr><td>«Динамо» U-16</td><td class="score">2:2</td><td>«Рух»</td></tr>
+        <tr class="acc"><td>«Динамо» U-15</td><td class="score">4:0</td><td>ФСК «Скло»</td></tr>
+      </table>
+      <label>Телефон батьків</label>
+      <input placeholder="+38 097 999 99 99">
+    </div>
+  </div>
+  <footer class="ftr">ДЮФА «Динамо» Львів, 2012–2026 · <span class="hl-text">Наші партнери</span></footer>
+  <div class="sws"><div class="sw"><span style="background:var(--primary)"></span><b>primary</b><code>#0648E1</code></div><div class="sw"><span style="background:var(--secondary)"></span><b>secondary</b><code>#EEF4FF</code></div><div class="sw"><span style="background:var(--accent)"></span><b>accent</b><code>#DFF2FC</code></div><div class="sw"><span style="background:var(--muted)"></span><b>muted</b><code>#F3F6FB</code></div><div class="sw"><span style="background:var(--brand-header)"></span><b>brand-header</b><code>#0648E1</code></div><div class="sw"><span style="background:var(--brand-footer)"></span><b>brand-footer</b><code>#1A1A4B</code></div><div class="sw"><span style="background:var(--brand-highlight)"></span><b>brand-highlight</b><code>#00C8FF</code></div><div class="sw"><span style="background:var(--background)"></span><b>background</b><code>#FFFFFF</code></div><div class="sw"><span style="background:var(--foreground)"></span><b>foreground</b><code>#0A1A3F</code></div><div class="sw"><span style="background:var(--border)"></span><b>border</b><code>#DCE3EF</code></div></div>
+</div>
+<div class="panel" data-theme="classic" data-mode="dark">
+  <div class="mode">Темна</div>
+  <header class="hdr">
+    <img src="logo-light.png" alt="" class="logo">
+    <strong>«ДИНАМО» ЛЬВІВ</strong>
+    <nav><a>Новини</a><a>Тренери</a><a>Динамостарс</a><a>Динамофан</a></nav>
+  </header>
+  <section class="hero">
+    <span class="badge hl">Christmas Cup · 1 місце</span>
+    <h2>Дебютний тріумф: «Динамо Янева» 2018 – переможець «Christmas Cup»</h2>
+    <p class="muted-fg">Футбол від 4 до 17 років · ліцензовані тренери · всеукраїнські та міжнародні турніри</p>
+    <div class="row">
+      <button class="btn primary">Записатися на тренування</button>
+      <button class="btn secondary">Розклад</button>
+      <button class="btn outline">Детальніше</button>
+      <button class="btn ghost">Ghost</button>
+      <button class="btn destructive">Видалити</button>
+    </div>
+  </section>
+  <div class="grid">
+    <article class="card">
+      <img src="../content/home/images/karpa2026.jpg" alt="">
+      <div class="cb">
+        <span class="badge sec">Новини</span>
+        <h3>«Динамо Левандівка» 2018 – срібний призер «Christmas Cup»</h3>
+        <p class="muted-fg">15 грудня 2026 · 115 переглядів</p>
+        <a class="link">Читати далі →</a>
+      </div>
+    </article>
+    <div class="card cb">
+      <h3>Результати матчів</h3>
+      <table>
+        <tr><td>«Динамо» U-17</td><td class="score">3:1</td><td>«Карпати»</td></tr>
+        <tr><td>«Динамо» U-16</td><td class="score">2:2</td><td>«Рух»</td></tr>
+        <tr class="acc"><td>«Динамо» U-15</td><td class="score">4:0</td><td>ФСК «Скло»</td></tr>
+      </table>
+      <label>Телефон батьків</label>
+      <input placeholder="+38 097 999 99 99">
+    </div>
+  </div>
+  <footer class="ftr">ДЮФА «Динамо» Львів, 2012–2026 · <span class="hl-text">Наші партнери</span></footer>
+  <div class="sws"><div class="sw"><span style="background:var(--primary)"></span><b>primary</b><code>#8AAEFB</code></div><div class="sw"><span style="background:var(--secondary)"></span><b>secondary</b><code>#123171</code></div><div class="sw"><span style="background:var(--accent)"></span><b>accent</b><code>#123171</code></div><div class="sw"><span style="background:var(--muted)"></span><b>muted</b><code>#0E2A5E</code></div><div class="sw"><span style="background:var(--brand-header)"></span><b>brand-header</b><code>#0539B4</code></div><div class="sw"><span style="background:var(--brand-footer)"></span><b>brand-footer</b><code>#10102F</code></div><div class="sw"><span style="background:var(--brand-highlight)"></span><b>brand-highlight</b><code>#00C8FF</code></div><div class="sw"><span style="background:var(--background)"></span><b>background</b><code>#061A40</code></div><div class="sw"><span style="background:var(--foreground)"></span><b>foreground</b><code>#F4F7FF</code></div><div class="sw"><span style="background:var(--border)"></span><b>border</b><code>#1C3B7A</code></div></div>
+</div></div></section></body></html>
