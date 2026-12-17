@@ -35,6 +35,12 @@ export function redirects(): Redirect[] {
     ...legacyNewsRedirects(),
     // решта архіву (не переносимо) → стрічка новин
     { source: '/:legacy(\\d+-[^/]+\\.html)', destination: '/news', statusCode: 301 },
+    {
+      source: '/news',
+      has: [{ type: 'query', key: 'page', value: '(?<page>\\d+)' }],
+      destination: '/news/page/:page',
+      statusCode: 301,
+    },
     // стара пагінація /?start=6 і RSS /?format=feed&type=rss
     { source: '/', has: [{ type: 'query', key: 'start' }], destination: '/news', statusCode: 301 },
     { source: '/', has: [{ type: 'query', key: 'format', value: 'feed' }], destination: '/news/rss.xml', statusCode: 301 },

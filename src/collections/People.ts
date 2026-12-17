@@ -7,8 +7,6 @@ import { slugify } from '@/lib/translit'
 
 import { anyone, authenticated } from './access'
 
-const peoplePaths = () => ['/leadership', '/coaches']
-
 /**
  * Люди клубу (плани 004 і 005). Одна людина може бути і керівником, і тренером.
  */
@@ -30,8 +28,8 @@ export const People: CollectionConfig = {
         return data
       },
     ],
-    afterChange: [revalidateAfterChange(peoplePaths)],
-    afterDelete: [revalidateAfterDelete(peoplePaths)],
+    afterChange: [revalidateAfterChange()],
+    afterDelete: [revalidateAfterDelete()],
   },
   fields: [
     {

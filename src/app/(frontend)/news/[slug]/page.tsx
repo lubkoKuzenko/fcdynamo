@@ -6,7 +6,6 @@ import { MediaImage } from '@/components/media-image'
 import { CATEGORY_LABELS, PostGrid } from '@/components/news/post-card'
 import { CoverViewer } from '@/components/news/cover-viewer'
 import { RichText } from '@/components/news/rich-text'
-import { ShareButtons } from '@/components/news/share-buttons'
 import { Eyebrow } from '@/components/site/kit'
 import { formatDate, readingMinutes } from '@/lib/format'
 import { getPayloadClient } from '@/lib/payload'
@@ -101,7 +100,7 @@ export default async function PostPage({ params }: { params: Params }) {
             aria-hidden
           >
             <div className="animate-kenburns absolute inset-0 blur-2xl saturate-[1.6]">
-              <MediaImage media={cover} size="thumbnail" sizes="400px" priority />
+              <MediaImage media={cover} size="thumbnail" sizes="400px" priority skeleton={false} />
             </div>
           </div>
         ) : null}
@@ -145,8 +144,6 @@ export default async function PostPage({ params }: { params: Params }) {
           {post.author ? (
             <p className="label-mono text-muted-foreground mt-12 text-sm">{post.author}</p>
           ) : null}
-          <div className="my-10 h-px bg-border" />
-          <ShareButtons url={url} title={post.title} />
         </div>
       </div>
 

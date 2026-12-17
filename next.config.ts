@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     return redirects()
   },
   images: {
+    minimumCacheTTL: 2678400,
     localPatterns: [
       {
         pathname: '/api/media/file/**',

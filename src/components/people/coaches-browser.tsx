@@ -1,7 +1,7 @@
 'use client'
 
 import { MapPinIcon } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { EmptyState } from '@/components/site/page-header'
 import { cn } from '@/lib/utils'
@@ -15,16 +15,27 @@ export type CoachEntry = { person: Person; teams: Team[]; locations: Location[] 
  * Локації — фільтр-«пігулки» (план 005): клік показує тренерів локації, «Усі» знімає фільтр.
  * Початкова локація може прийти з URL (?location=<slug>, напр. з блоку запису у футері).
  */
-export function CoachesBrowser({
-  coaches,
-  locations,
-  initialLocation = null,
-}: {
-  coaches: CoachEntry[]
-  locations: Location[]
-  initialLocation?: number | null
-}) {
-  const [selected, setSelected] = useState<number | null>(initialLocation)
+export function CoachesBrowser({ coaches, locations }: { coaches: CoachEntry[]; locations: Location[] }) {
+  const [selected, setSelectedState] = useState<number | null>(null)
+
+  useEffect(() => {
+    const sync = () => {
+      const slug = new URLSearchParams(window.location.search).get('location')
+      setSelectedState(locations.find((l) => l.slug === slug)?.id ?? null)
+    }
+    sync()
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [locations])
+
+  const setSelected = (id: number | null) => {
+    setSelectedState(id)
+    const url = new URL(window.location.href)
+    const slug = locations.find((l) => l.id === id)?.slug
+    if (slug) url.searchParams.set('location', slug)
+    else url.searchParams.delete('location')
+    window.history.replaceState(window.history.state, '', url)
+  }
 
   const visible = useMemo(
     () => (selected === null ? coaches : coaches.filter((c) => c.locations.some((l) => l.id === selected))),

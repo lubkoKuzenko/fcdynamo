@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
+
 import { anyone, authenticated } from './access'
 
 /**
@@ -15,6 +17,10 @@ export const Media: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
+  },
+  hooks: {
+    afterChange: [revalidateAfterChange()],
+    afterDelete: [revalidateAfterDelete()],
   },
   fields: [
     {
@@ -39,5 +45,9 @@ export const Media: CollectionConfig = {
       { name: 'portraitSm', width: 300, height: 450, formatOptions: { format: 'webp' } },
     ],
     adminThumbnail: 'thumbnail',
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400')
+      return headers
+    },
   },
 }

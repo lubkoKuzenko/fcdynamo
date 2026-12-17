@@ -4,33 +4,27 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterC
  * Скидає кеш Next.js для сторінок після змін в адмінці.
  * Поза рантаймом Next (CLI: міграції, імпорт) revalidatePath недоступний — тоді тихо пропускаємо.
  */
-async function revalidate(paths: string[], type?: 'layout' | 'page') {
+async function revalidateSite() {
   try {
     const { revalidatePath } = await import('next/cache')
-    for (const path of new Set(paths)) revalidatePath(path, type)
+    revalidatePath('/', 'layout')
   } catch {
     // не в рантаймі Next.js
   }
 }
 
-type PathsFor<T> = (doc: T) => string[]
+export const revalidateAfterChange = (): CollectionAfterChangeHook => async ({ doc, previousDoc }) => {
+  if (doc._status === 'draft' && previousDoc?._status !== 'published') return doc
+  await revalidateSite()
+  return doc
+}
 
-export const revalidateAfterChange =
-  <T extends Record<string, unknown>>(paths: PathsFor<T>): CollectionAfterChangeHook =>
-  async ({ doc, previousDoc }) => {
-    await revalidate([...paths(doc as T), ...(previousDoc ? paths(previousDoc as T) : [])])
-    return doc
-  }
+export const revalidateAfterDelete = (): CollectionAfterDeleteHook => async ({ doc }) => {
+  await revalidateSite()
+  return doc
+}
 
-export const revalidateAfterDelete =
-  <T extends Record<string, unknown>>(paths: PathsFor<T>): CollectionAfterDeleteHook =>
-  async ({ doc }) => {
-    await revalidate(paths(doc as T))
-    return doc
-  }
-
-/** Шапка й футер є на всіх сторінках, тож скидаємо весь layout. */
 export const revalidateGlobal = (): GlobalAfterChangeHook => async ({ doc }) => {
-  await revalidate(['/'], 'layout')
+  await revalidateSite()
   return doc
 }
