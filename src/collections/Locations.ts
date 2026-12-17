@@ -5,8 +5,6 @@ import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate
 
 import { anyone, authenticated } from './access'
 
-const paths = () => ['/coaches']
-
 /** Локації тренувань (план 005). */
 export const Locations: CollectionConfig = {
   slug: 'locations',
@@ -15,8 +13,8 @@ export const Locations: CollectionConfig = {
   defaultSort: 'order',
   access: { read: anyone, create: authenticated, update: authenticated, delete: authenticated },
   hooks: {
-    afterChange: [revalidateAfterChange(paths)],
-    afterDelete: [revalidateAfterDelete(paths)],
+    afterChange: [revalidateAfterChange()],
+    afterDelete: [revalidateAfterDelete()],
   },
   fields: [
     { name: 'name', label: 'Назва', type: 'text', required: true, admin: { description: 'Напр. «Левандівка»' } },

@@ -21,7 +21,7 @@ neon env pull              # пише DATABASE_URL, DATABASE_URL_UNPOOLED, AWS_*
 Ще потрібні в `.env` (див. `.env.example`):
 
 - `PAYLOAD_SECRET`: довгий випадковий рядок
-- `NEXT_PUBLIC_SERVER_URL`: напр. `http://localhost:3000`
+- `SITE_URL`: адреса сайту, напр. `http://localhost:3000`. На Vercel без неї береться адреса деплою; задайте, коли підключите власний домен
 
 ```bash
 npm run migrate            # застосувати міграції до гілки Neon

@@ -3,6 +3,8 @@ import { getSiteUrl } from '@/lib/site-url'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+export const dynamic = 'force-static'
+
 export async function GET() {
   const site = getSiteUrl()
   const payload = await getPayloadClient()

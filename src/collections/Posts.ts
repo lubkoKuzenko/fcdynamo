@@ -7,9 +7,6 @@ import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate
 
 import { authenticated, publishedOrAuthenticated } from './access'
 
-type PostDoc = { slug?: string }
-const postPaths = (doc: PostDoc) => ['/', '/news', ...(doc.slug ? [`/news/${doc.slug}`] : [])]
-
 /** Новини (план 003). */
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -32,8 +29,8 @@ export const Posts: CollectionConfig = {
     maxPerDoc: 20,
   },
   hooks: {
-    afterChange: [revalidateAfterChange<PostDoc>(postPaths)],
-    afterDelete: [revalidateAfterDelete<PostDoc>(postPaths)],
+    afterChange: [revalidateAfterChange()],
+    afterDelete: [revalidateAfterDelete()],
   },
   fields: [
     { name: 'title', label: 'Заголовок', type: 'text', required: true },

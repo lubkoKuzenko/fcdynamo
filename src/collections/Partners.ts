@@ -4,8 +4,6 @@ import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate
 
 import { anyone, authenticated } from './access'
 
-const paths = () => ['/partners']
-
 /** Партнери клубу (сторінка /partners). Логотипи зі старого сайту — content/_layout. */
 export const Partners: CollectionConfig = {
   slug: 'partners',
@@ -14,8 +12,8 @@ export const Partners: CollectionConfig = {
   defaultSort: 'order',
   access: { read: anyone, create: authenticated, update: authenticated, delete: authenticated },
   hooks: {
-    afterChange: [revalidateAfterChange(paths)],
-    afterDelete: [revalidateAfterDelete(paths)],
+    afterChange: [revalidateAfterChange()],
+    afterDelete: [revalidateAfterDelete()],
   },
   fields: [
     { name: 'name', label: 'Назва', type: 'text', required: true },

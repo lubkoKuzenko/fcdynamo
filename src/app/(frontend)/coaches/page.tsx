@@ -13,12 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/coaches' },
 }
 
-export default async function CoachesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ location?: string }>
-}) {
-  const { location: locationSlug } = await searchParams
+export default async function CoachesPage() {
   const payload = await getPayloadClient()
   const [people, teams, locations] = await Promise.all([
     payload.find({
@@ -76,11 +71,7 @@ export default async function CoachesPage({
         eyebrow="Тренерський штаб"
         description="Ліцензовані тренери академії: команди від 4 до 17 років на двох локаціях Львова. Оберіть локацію й зателефонуйте тренеру, щоб записатися."
       />
-      <CoachesBrowser
-        coaches={coaches}
-        locations={locations.docs}
-        initialLocation={locations.docs.find((l) => l.slug === locationSlug)?.id ?? null}
-      />
+      <CoachesBrowser coaches={coaches} locations={locations.docs} />
     </>
   )
 }
